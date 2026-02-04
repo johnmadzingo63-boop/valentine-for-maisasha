@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>💕 Valentine Proposal for Mai Sasha 💜</title>
+    <style>
+        /* Reset everything */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffe6f2 0%, #ffccff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        /* Main container - FIXED SIZE */
+        .container {
+            width: 432px;  /* Half of 864px for better mobile view */
+            height: 540px; /* Half of 1080px */
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(255, 105, 180, 0.3);
+            border: 6px solid #ff66a3;
+            background: white;
+        }
+        
+        /* Page styling */
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Page images - FIXED TO FIT CONTAINER */
+        .page-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Changed from contain to cover */
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        
+        /* Page 1 buttons - ADJUSTED POSITION */
+        .valentine-buttons {
+            position: absolute;
+            width: 100%;
+            top: 85%; /* Moved down to be visible */
+            left: 0;
+            display: flex;
+            justify-content: center;
+            gap: 100px; /* Reduced gap */
+            z-index: 2;
+        }
+        
+        .btn-valentine {
+            padding: 10px 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: 2px solid white;
+            border-radius: 40px;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(135deg, #ff66a3, #ff3385);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            min-width: 100px;
+            text-align: center;
+        }
+        
+        .btn-no {
+            background: linear-gradient(135deg, #666, #333);
+        }
+        
+        .btn-valentine:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        /* Bottom right buttons */
+        .bottom-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            padding: 8px 20px;
+            font-size: 1rem;
+            background: linear-gradient(135deg, #ff66a3, #ff3385);
+            color: white;
+            border: 2px solid white;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 51, 133, 0.3);
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+        
+        .bottom-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 51, 133, 0.4);
+        }
+        
+        /* Page 3 invisible buttons */
+        .image-buttons {
+            position: absolute;
+            width: 80%;
+            height: 12%; /* Reduced height */
+            top: 49%; /* Adjusted position */
+            left: 10%;
+            display: flex;
+            justify-content: space-between;
+            z-index: 2;
+        }
+        
+        .image-btn {
+            width: 30%;
+            height: 100%;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .image-btn:hover {
+            background: rgba(255, 102, 163, 0.1);
+        }
+        
+        /* Mute button */
+        .mute-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1rem;
+            color: #ff3385;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            border: none;
+        }
+        
+        /* Floating emojis container for page 2 */
+        .emoji-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 3;
+            overflow: hidden;
+        }
+        
+        .falling-emoji {
+            position: absolute;
+            font-size: 24px;
+            animation: fallDown 5s linear infinite;
+            opacity: 0;
+        }
+        
+      /* Falling animation */
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+        
+        /* Loading message */
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ff66a3;
+            font-size: 1.2rem;
+            z-index: 100;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(255,102,163,0.3);
+        }
+        
+        /* Error message */
+        .error {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(255,0,0,0.2);
+            color: #ff3385;
+            text-align: center;
+            z-index: 1000;
+            display: none;
+        }
+        
+        /* Responsive design */
+   @media (min-width: 1024px) {
+    .container {
+        width: 865px;
+        height: 1080px;
+    }
+    
+    .btn-valentine {
+        padding: 15px 40px;
+        font-size: 1.6rem;
+        min-width: 140px;
+    }
+    
+    .valentine-buttons {
+        gap: 180px;
+        top: 50%;
+    }
+    
+    .bottom-btn {
+        padding: 12px 30px;
+        font-size: 1.2rem;
+        bottom: 40px;
+        right: 40px;
+    }
+    
+    /* FIXED: Desktop emoji animation */
+    @keyframes fallDown {
+        0% {
+            transform: translateY(-100px) rotate(0deg) scale(1);
+            opacity: 0;
+        }
+        10% {
+            opacity: 0.8;
+        }
+        90% {
+            opacity: 0.7;
+        }
+        100% {
+            transform: translateY(1200px) rotate(360deg) scale(0.8);
+            opacity: 0;
+        }
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Loading -->
+    <div class="loading" id="loading">
+        💝 Loading Valentine Proposal...
+    </div>
+    
+    <!-- Error message -->
+    <div class="error" id="error">
+        <h3>⚠️ Error Loading Images</h3>
+        <p>Make sure all files are in the same folder:</p>
+        <ul style="text-align:left; margin:10px 0;">
+            <li>valentine.html</li>
+            <li>page1.jpeg</li>
+            <li>page2.jpeg</li>
+            <li>page3.jpeg</li>
+            <li>page4.jpeg</li>
+            <li>page5.jpeg</li>
+            <li>page6.jpeg</li>
+            <li>romantic-music.mp3</li>
+        </ul>
+    </div>
+    
+    <!-- Main container -->
+    <div class="container">
+        <!-- Page 1: Proposal -->
+        <div class="page active" id="page1">
+            <img src="page1.jpeg" alt="Proposal" class="page-image" id="img1">
+            <div class="valentine-buttons">
+                <button class="btn-valentine" id="btn-yes">Yes 💜</button>
+                <button class="btn-valentine btn-no" id="btn-no">No 💔</button>
+            </div>
+        </div>
+        
+        <!-- Page 2: Heartbroken -->
+        <div class="page" id="page2">
+            <img src="page2.jpeg" alt="Heartbroken" class="page-image" id="img2">
+            <div class="emoji-container" id="emoji-container"></div>
+            <button class="bottom-btn" id="btn-ask-again">Ask me again 😌</button>
+        </div>
+        
+        <!-- Page 3: Celebration -->
+        <div class="page" id="page3">
+            <img src="page3.jpeg" alt="Celebration" class="page-image" id="img3">
+            <div class="image-buttons">
+                <div class="image-btn" id="btn-camera"></div>
+                <div class="image-btn" id="btn-letter"></div>
+                <div class="image-btn" id="btn-gift"></div>
+            </div>
+        </div>
+        
+        <!-- Page 4: Photo -->
+        <div class="page" id="page4">
+            <img src="page4.jpeg" alt="Photo" class="page-image" id="img4">
+            <button class="bottom-btn" id="btn-next1">Next 💕</button>
+        </div>
+        
+        <!-- Page 5: Letter -->
+        <div class="page" id="page5">
+            <img src="page5.jpeg" alt="Letter" class="page-image" id="img5">
+            <button class="bottom-btn" id="btn-next2">Next 💕</button>
+        </div>
+        
+        <!-- Page 6: Rose -->
+        <div class="page" id="page6">
+            <img src="page6.jpeg" alt="Rose" class="page-image" id="img6">
+            <button class="bottom-btn" id="btn-encore">Encore ❤️</button>
+        </div>
+        
+        <!-- Mute button -->
+        <button class="mute-btn" id="mute-btn">
+            <span id="mute-icon">🔊</span>
+        </button>
+    </div>
+    
+    <!-- Music -->
+    <audio id="music" loop>
+        <source src="romantic-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+   // Function to create falling emojis for page 2
+function createFallingEmojis() {
+    const container = document.getElementById('emoji-container');
+    
+    // Create 12 emojis (mix of 💔 and 😭)
+    for (let i = 0; i < 12; i++) {
+        const emoji = document.createElement('div');
+        emoji.innerHTML = Math.random() > 0.5 ? '💔' : '😭';
+        
+        // Style the emoji
+        emoji.style.position = 'absolute';
+        emoji.style.fontSize = (Math.random() * 20 + 30) + 'px'; // 30-50px
+        emoji.style.left = Math.random() * 95 + '%'; // Random horizontal position
+        emoji.style.top = '-50px'; // Start above the screen
+        emoji.style.opacity = '0.7';
+        emoji.style.zIndex = '999';
+        emoji.style.pointerEvents = 'none';
+        emoji.style.animation = `fall ${Math.random() * 3 + 3}s linear ${Math.random() * 2}s infinite`;
+        
+        container.appendChild(emoji);
+        
+        // Remove emoji after it falls
+        setTimeout(() => {
+            if (emoji.parentNode === container) {
+                container.removeChild(emoji);
+            }
+        }, 8000);
+    }
+    
+    // Create more emojis every 2 seconds if still on page 2
+    if (document.getElementById('page2').classList.contains('active')) {
+        setTimeout(createFallingEmojis, 2000);
+    }
+}
+        // Check if all images load
+        function checkImages() {
+            const images = document.querySelectorAll('.page-image');
+            let allLoaded = true;
+            
+            images.forEach((img, index) => {
+                if (!img.complete || img.naturalHeight === 0) {
+                    allLoaded = false;
+                    console.error(`Image ${index + 1} failed: ${img.src}`);
+                    
+                    img.onerror = function() {
+                        document.getElementById('error').style.display = 'block';
+                        document.getElementById('loading').style.display = 'none';
+                    };
+                }
+            });
+            
+            if (allLoaded) {
+                document.getElementById('loading').style.display = 'none';
+                console.log('✅ All images loaded successfully!');
+            }
+        }
+        
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // If showing page 2, start falling emojis
+            if (pageId === 'page2') {
+                // Small delay to ensure page is visible
+                setTimeout(createFallingEmojis, 100);
+            }
+        }
+        
+        // Button events
+        document.getElementById('btn-yes').addEventListener('click', () => showPage('page3'));
+        document.getElementById('btn-no').addEventListener('click', () => showPage('page2'));
+        document.getElementById('btn-ask-again').addEventListener('click', () => showPage('page1'));
+        document.getElementById('btn-camera').addEventListener('click', () => showPage('page4'));
+        document.getElementById('btn-letter').addEventListener('click', () => showPage('page5'));
+        document.getElementById('btn-gift').addEventListener('click', () => showPage('page6'));
+        document.getElementById('btn-next1').addEventListener('click', () => showPage('page5'));
+        document.getElementById('btn-next2').addEventListener('click', () => showPage('page6'));
+        document.getElementById('btn-encore').addEventListener('click', () => showPage('page1'));
+        
+        // Music control
+        const music = document.getElementById('music');
+        const muteBtn = document.getElementById('mute-btn');
+        const muteIcon = document.getElementById('mute-icon');
+        let isMuted = false;
+        
+        function toggleMute() {
+            isMuted = !isMuted;
+            if (isMuted) {
+                music.pause();
+                muteIcon.textContent = '🔇';
+                muteBtn.style.color = '#999';
+            } else {
+                music.play().catch(e => {
+                    console.log('Music play requires user interaction');
+                });
+                muteIcon.textContent = '🔊';
+                muteBtn.style.color = '#ff3385';
+            }
+        }
+        
+        muteBtn.addEventListener('click', toggleMute);
+        
+        // Initialize
+        window.onload = function() {
+            console.log('Starting Valentine Proposal...');
+            
+            // Check images after they load
+            setTimeout(checkImages, 1000);
+            
+            // Try to play music
+            document.addEventListener('click', function startMusic() {
+                music.play().catch(e => {
+                    console.log('Click anywhere to start music');
+                });
+                document.removeEventListener('click', startMusic);
+            });
+            
+            // Auto-hide loading after 3 seconds
+            setTimeout(() => {
+                document.getElementById('loading').style.display = 'none';
+            }, 3000);
+        };
+        
+        // Debug help
+        console.log('💝 Valentine Proposal Ready!');
+        console.log('To adjust button positions:');
+        console.log('1. Change .valentine-buttons { top: 85%; } to move YES/NO up/down');
+        console.log('2. Change .valentine-buttons { gap: 100px; } to change spacing');
+        console.log('3. Change .image-buttons { top: 75%; } to move camera/letter/gift');
+        console.log('4. Change .bottom-btn { bottom: 20px; right: 20px; } for bottom buttons');
+    </script>
+</body>
+</html>
